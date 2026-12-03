@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics Dashboard</title>
+
+</head>
+<body>
+
+<h1>Fake News Detector Dashboard</h1>
+
+<hr>
+
+<h2>Total Predictions</h2>
+<p>{{ total_predictions }}</p>
+
+<h2>REAL News</h2>
+<p>{{ total_real }}</p>
+
+<h2>FAKE News</h2>
+<p>{{ total_fake }}</p>
+
+<h2>Average Confidence</h2>
+<p>{{ average_confidence }}%</p>
+
+<h2>Today's Predictions</h2>
+<p>{{ today_predictions }}</p>
+
+<hr>
+
+<h2>Latest Predictions</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>News</th>
+
+<th>Prediction</th>
+
+<th>Confidence</th>
+
+<th>Date</th>
+
+</tr>
+
+{% for item in latest_predictions %}
+
+<tr>
+
+<td>{{ item.news|truncatechars:60 }}</td>
+
+<td>{{ item.prediction }}</td>
+
+<td>{{ item.confidence }}%</td>
+
+<td>{{ item.created_at }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

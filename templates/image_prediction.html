@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Fake News Detection</title>
+</head>
+<body>
+
+<h2>Upload News Image</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Upload
+    </button>
+
+</form>
+
+{% if prediction %}
+
+<hr>
+
+<h3>Extracted Text</h3>
+
+<pre>{{ text }}</pre>
+
+<h3>Prediction</h3>
+
+<p>{{ prediction }}</p>
+
+<p>Confidence: {{ confidence }}%</p>
+
+{% endif %}
+
+</body>
+</html>

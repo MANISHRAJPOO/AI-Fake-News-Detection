@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+
+News URL Detection
+
+</title>
+
+</head>
+
+<body>
+
+<h2>
+
+Paste News URL
+
+</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button>
+
+Analyze
+
+</button>
+
+</form>
+
+{% if prediction %}
+
+<hr>
+
+<h3>
+
+Prediction:
+{{ prediction }}
+
+</h3>
+
+<h3>
+
+Confidence:
+{{ confidence }}%
+
+</h3>
+
+<h4>
+
+Extracted Article
+
+</h4>
+
+<pre>
+
+{{ article|truncatechars:800 }}
+
+</pre>
+
+{% endif %}
+
+</body>
+
+</html>

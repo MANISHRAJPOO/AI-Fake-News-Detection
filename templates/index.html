@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AI Fake News Detection</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#eef4ff,
+#ffffff,
+#dbeafe);
+
+min-height:100vh;
+
+}
+
+.navbar{
+
+background:
+linear-gradient(
+90deg,
+#2563eb,
+#7c3aed);
+
+}
+
+.hero{
+
+padding:70px 0;
+
+}
+
+.hero h1{
+
+font-weight:700;
+
+}
+
+.glass-card{
+
+background:
+rgba(255,255,255,.80);
+
+backdrop-filter:blur(12px);
+
+border:none;
+
+border-radius:20px;
+
+box-shadow:
+0 12px 30px rgba(0,0,0,.10);
+
+transition:.3s;
+
+height:100%;
+
+}
+
+.glass-card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:
+0 20px 40px rgba(0,0,0,.15);
+
+}
+
+.btn-ai{
+
+background:
+linear-gradient(
+90deg,
+#2563eb,
+#7c3aed);
+
+color:white;
+
+border:none;
+
+padding:15px 40px;
+
+font-size:18px;
+
+font-weight:600;
+
+border-radius:40px;
+
+transition:.3s;
+
+}
+
+.btn-ai:hover{
+
+transform:scale(1.05);
+
+color:white;
+
+}
+
+textarea{
+
+border-radius:15px!important;
+
+padding:20px!important;
+
+font-size:18px!important;
+
+}
+
+.progress{
+
+height:35px;
+
+border-radius:30px;
+
+overflow:hidden;
+
+}
+
+.section-title{
+
+font-weight:700;
+
+margin-bottom:30px;
+
+}
+
+footer{
+
+margin-top:70px;
+
+padding:30px;
+
+}
+
+.stat-card{
+
+text-align:center;
+
+padding:25px;
+
+}
+
+.stat-card h2{
+
+font-weight:700;
+
+margin-top:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow-lg">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold fs-4"
+href="{% url 'home' %}">
+
+<i class="bi bi-shield-check"></i>
+
+AI Fake News Detector
+
+</a>
+
+<button
+class="navbar-toggler"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div
+class="collapse navbar-collapse"
+id="menu">
+
+<div class="navbar-nav ms-auto">
+
+<a class="nav-link"
+href="{% url 'home' %}">
+
+Text
+
+</a>
+
+<a class="nav-link"
+href="{% url 'image_prediction' %}">
+
+Image OCR
+
+</a>
+
+<a class="nav-link"
+href="{% url 'url_prediction' %}">
+
+News URL
+
+</a>
+
+<a class="nav-link"
+href="{% url 'history' %}">
+
+History
+
+</a>
+
+<a class="nav-link"
+href="{% url 'dashboard' %}">
+
+Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="hero">
+
+<div class="container text-center">
+
+<h1 class="display-3 text-primary">
+
+📰 AI Fake News Detector
+
+</h1>
+
+<p class="lead text-muted">
+
+Detect misinformation using
+
+RoBERTa • OCR • Google News • Semantic AI
+
+</p>
+
+<a href="#predict" class="btn-ai text-decoration-none d-inline-block"><i class="bi bi-search"></i>
+
+Start Detecting</a>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h2 class="section-title text-center">
+
+Why Choose Our AI?
+
+</h2>
+
+<div class="row g-4 mb-5">
+
+<div class="col-md-3">
+
+<div class="glass-card stat-card">
+
+<i class="bi bi-cpu-fill
+display-3 text-primary"></i>
+
+<h4>
+
+RoBERTa AI
+
+</h4>
+
+<p>
+
+Deep Learning Detection
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass-card stat-card">
+
+<i class="bi bi-newspaper
+display-3 text-success"></i>
+
+<h4>
+
+Google News
+
+</h4>
+
+<p>
+
+Live Verification
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass-card stat-card">
+
+<i class="bi bi-image
+display-3 text-danger"></i>
+
+<h4>
+
+OCR
+
+</h4>
+
+<p>
+
+Image News Detection
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass-card stat-card">
+
+<i class="bi bi-bar-chart-fill
+display-3 text-warning"></i>
+
+<h4>
+
+Dashboard
+
+</h4>
+
+<p>
+
+Analytics
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div
+class="glass-card
+p-4
+mb-5">
+
+<h2
+class="text-center
+text-primary
+fw-bold">
+
+Analyze News
+
+</h2>
+
+<form
+method="POST"
+id="predict">
+
+{% csrf_token %}
+
+<textarea
+
+class="form-control"
+
+name="news"
+
+rows="10"
+
+placeholder="Paste the news article here...">{{ news|default_if_none:"" }}</textarea>
+
+<div class="text-center mt-4">
+
+<button
+class="btn-ai"
+id="predictBtn">
+
+<i class="bi bi-search"></i>
+
+Analyze News
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+<!-- AI Explanation -->
+
+{% if summary %}
+
+<div class="glass-card p-4 mb-5">
+
+    <h2 class="text-primary mb-3">
+
+        <i class="bi bi-robot"></i>
+
+        AI Explanation
+
+    </h2>
+
+    <ul class="list-group list-group-flush mb-3">
+
+        {% for reason in reasons %}
+
+        <li class="list-group-item bg-transparent">
+
+            ✅ {{ reason }}
+
+        </li>
+
+        {% endfor %}
+
+    </ul>
+
+    <div class="alert alert-info">
+
+        {{ summary }}
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+
+<!-- Prediction Result -->
+
+{% if prediction %}
+
+<div class="glass-card p-4 mb-5">
+
+    <h2 class="text-center mb-4">
+        <i class="bi bi-graph-up-arrow"></i>
+        Prediction Result
+    </h2>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+
+            <div class="glass-card stat-card">
+
+                <h6>Prediction</h6>
+
+                {% if prediction == "REAL" %}
+                    <h2 class="text-success">✅ REAL</h2>
+                {% else %}
+                    <h2 class="text-danger">❌ FAKE</h2>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+<div class="glass-card stat-card">
+
+<h6>
+
+Confidence
+
+</h6>
+
+<h2>
+
+{{ confidence }}%
+
+</h2>
+
+</div>
+
+</div>
+
+
+
+<div class="col-md-3">
+
+<div class="glass-card stat-card">
+
+<h6>
+
+Credibility
+
+</h6>
+
+<h2>
+
+{{ credibility_score }}
+
+</h2>
+
+</div>
+
+</div>
+
+
+
+<div class="col-md-3">
+
+<div class="glass-card stat-card">
+
+<h6>
+
+Trust
+
+</h6>
+
+<h2>
+
+{{ source_score }}/100
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<hr>
+
+
+
+<h4 class="mb-3">
+
+Confidence Score
+
+</h4>
+
+
+
+<div class="progress shadow">
+
+<div
+
+class="progress-bar
+
+progress-bar-striped
+
+progress-bar-animated
+
+bg-success"
+
+style="width:{{ confidence }}%;">
+
+{{ confidence }}%
+
+</div>
+
+</div>
+
+
+
+<br>
+
+
+
+<div class="row">
+
+
+
+<div class="col-md-6">
+
+<div class="glass-card p-4">
+
+<h4>
+
+<i class="bi bi-patch-check-fill"></i>
+
+Credibility
+
+</h4>
+
+<p>
+
+<b>Score :</b>
+
+{{ credibility_score }}
+
+</p>
+
+<p>
+
+<b>Level :</b>
+
+{{ credibility_level }}
+
+</p>
+
+<p>
+
+<b>Similarity :</b>
+
+{{ best_similarity }}%
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="col-md-6">
+
+<div class="glass-card p-4">
+
+<h4>
+
+<i class="bi bi-newspaper"></i>
+
+Best Matching Article
+
+</h4>
+
+
+
+{% if best_article %}
+
+<p>
+
+{{ best_article.title }}
+
+</p>
+
+<a
+
+href="{{ best_article.link }}"
+
+target="_blank"
+
+class="btn btn-outline-primary">
+
+Read Article
+
+</a>
+
+{% else %}
+
+<div class="alert alert-warning">
+
+No reliable matching article found.
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+
+
+</div>
+
+
+
+{% if final_verdict %}
+
+<br>
+
+<div class="alert
+
+{% if final_verdict == 'LIKELY REAL' %}
+
+alert-success
+
+{% elif final_verdict == 'LIKELY FAKE' %}
+
+alert-danger
+
+{% else %}
+
+alert-warning
+
+{% endif %}
+
+text-center">
+
+<h3>
+
+{{ final_verdict }}
+
+</h3>
+
+</div>
+
+{% endif %}
+
+
+
+
+<!-- Official Source Verification -->
+
+<div class="glass-card p-4 mb-5">
+
+    <h3 class="mb-3">
+        <i class="bi bi-patch-check"></i>
+        Official Source Verification
+    </h3>
+
+    <hr>
+
+    <p>
+        <strong>Organization:</strong>
+        {{ official_organization|default:"Not identified" }}
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        {{ official_status|default:"Not available" }}
+    </p>
+
+    {% if official_message %}
+        <p>{{ official_message }}</p>
+    {% endif %}
+
+    {% if official_website %}
+        <p>
+            <strong>Official Website:</strong>
+            <a href="{{ official_website }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Visit Official Website
+            </a>
+        </p>
+    {% endif %}
+
+    {% if official_evidence %}
+        <h5 class="mt-3">Official Evidence</h5>
+
+        {% for item in official_evidence %}
+            <div class="glass-card p-3 mb-3">
+                <h5>{{ item.title }}</h5>
+
+                <p>
+                    <strong>Similarity:</strong>
+                    {{ item.similarity }}%
+                </p>
+
+                <p>{{ item.excerpt }}</p>
+
+                <a href="{{ item.link }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Official Notice
+                </a>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+</div>
+
+</div>
+
+{% endif %}
+
+
+
+<!-- Evidence Section -->
+
+{% if evidence %}
+
+<div class="mb-5">
+
+<h2 class="text-center mb-4">
+
+<i class="bi bi-search"></i>
+
+Supporting Evidence
+
+</h2>
+
+<div class="row">
+
+{% for item in evidence %}
+
+<div class="col-lg-6 mb-4">
+
+<div class="glass-card p-4 h-100">
+
+<h5>
+
+{{ item.title }}
+
+</h5>
+
+<hr>
+
+<p>
+
+<b>Similarity</b>
+
+{{ item.score }}%
+
+</p>
+
+<p>
+
+{{ item.excerpt }}...
+
+</p>
+
+<a
+
+href="{{ item.link }}"
+
+target="_blank"
+
+class="btn btn-outline-primary">
+
+Read Full Article
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endif %}
+
+
+<!-- Footer -->
+
+<footer class="text-center mt-5">
+
+<hr>
+
+<h4 class="fw-bold">
+
+<i class="bi bi-shield-check text-primary"></i>
+
+AI Fake News Detection System
+
+</h4>
+
+<p class="text-muted">
+
+Powered by
+
+<strong>Django</strong> •
+
+<strong>RoBERTa</strong> •
+
+<strong>SBERT</strong> •
+
+<strong>OCR</strong> •
+
+<strong>Google News</strong> •
+
+<strong>MySQL</strong>
+
+</p>
+
+<p class="text-muted">
+
+Developed as an AI-based Fake News Detection System
+
+</p>
+
+<p class="text-muted">
+
+© 2026 All Rights Reserved
+
+</p>
+
+</footer>
+
+</div>
+
+<!-- Loading Spinner -->
+
+<div
+class="modal fade"
+id="loadingModal"
+data-bs-backdrop="static"
+data-bs-keyboard="false"
+tabindex="-1">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content border-0 shadow">
+
+<div class="modal-body text-center p-5">
+
+<div
+class="spinner-border text-primary"
+style="width:4rem;height:4rem;"
+role="status">
+
+</div>
+
+<h4 class="mt-4">
+
+Analyzing News...
+
+</h4>
+
+<p class="text-muted">
+
+AI is verifying the article using
+
+RoBERTa, Google News,
+
+OCR and Semantic Search.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Loading Animation -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const form=document.getElementById("predict");
+
+if(form){
+
+form.addEventListener("submit",function(){
+
+document.getElementById("predictBtn").innerHTML=
+
+'<span class="spinner-border spinner-border-sm"></span> Analyzing...';
+
+const loadingModal=new bootstrap.Modal(
+
+document.getElementById("loadingModal")
+
+);
+
+loadingModal.show();
+
+});
+
+}
+
+});
+
+</script>
+
+<!-- Card Animation -->
+
+<script>
+
+const cards=document.querySelectorAll(".glass-card");
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity="1";
+
+entry.target.style.transform="translateY(0)";
+
+}
+
+});
+
+});
+
+cards.forEach(card=>{
+
+card.style.opacity="0";
+
+card.style.transform="translateY(40px)";
+
+card.style.transition="all .6s ease";
+
+observer.observe(card);
+
+});
+
+</script>
+
+<!-- Back To Top Button -->
+
+<button
+
+onclick="window.scrollTo({top:0,behavior:'smooth'})"
+
+class="btn btn-primary rounded-circle"
+
+style="
+
+position:fixed;
+
+bottom:25px;
+
+right:25px;
+
+width:55px;
+
+height:55px;
+
+z-index:999;
+
+box-shadow:0 8px 20px rgba(0,0,0,.25);
+
+">
+
+<i class="bi bi-arrow-up"></i>
+
+</button>
+
+</body>
+
+</html>
